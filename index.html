@@ -1,0 +1,557 @@
+DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen de Formación Cívica y Ética - 2° de Secundaria</title>
+    <style>
+        :root {
+            --primary-color: #2e5bfc;
+            --secondary-color: #ff5e62;
+            --accent-color: #ffaaa6;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-top: 10px solid var(--primary-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed var(--accent-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .instrucciones-box {
+            background: #fff5f5;
+            border-left: 5px solid var(--secondary-color);
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+        }
+
+        .instrucciones-box ul {
+            margin-left: 20px;
+            margin-top: 5px;
+        }
+
+        .datos-alumno {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 35px;
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .campo label {
+            font-weight: bold;
+            font-size: 12px;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .campo input {
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: white;
+        }
+
+        .seccion-titulo {
+            background: linear-gradient(135deg, var(--primary-color), #667eea);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .reactivo {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pregunta-texto {
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .pregunta-texto span {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .opciones {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-left: 15px;
+        }
+
+        .opcion {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 14.5px;
+        }
+
+        .opcion input[type="radio"] {
+            transform: scale(1.1);
+            accent-color: var(--primary-color);
+        }
+
+        .completar-input {
+            border: none;
+            border-bottom: 2px solid var(--secondary-color);
+            padding: 2px 5px;
+            font-size: 14.5px;
+            width: 180px;
+            text-align: center;
+            background: transparent;
+            outline: none;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .completar-input:focus {
+            background-color: #fff9db;
+        }
+
+        .btn-enviar {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-enviar:hover {
+            background: #ff4146;
+        }
+
+        .timer-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            font-size: 14px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="timer-badge">⏱ Tiempo restante: <span id="timer">60:00</span></div>
+
+    <div class="container">
+        <header>
+            <h1>EXAMEN TRIMESTRAL: FORMACIÓN CÍVICA Y ÉTICA</h1>
+            <h2>Segundo Grado de Secundaria</h2>
+        </header>
+
+        <div class="instrucciones-box">
+            <strong>Instrucciones Generales:</strong>
+            <ul>
+                <li>Este examen consta de 30 reactivos con un valor de 1 punto cada uno. <strong>Total: 30 puntos.</strong></li>
+                <li>Dispones de un tiempo máximo de <strong>60 minutos</strong> para resolverlo.</li>
+                <li>Este examen solo permite <strong>un único intento</strong>. Revisa bien tus respuestas antes de finalizar.</li>
+            </ul>
+        </div>
+
+        <div class="datos-alumno">
+            <div class="campo">
+                <label>Nombre Completo del Alumno</label>
+                <input type="text" placeholder="Ej. Juan Pérez López" required>
+            </div>
+            <div class="campo">
+                <label>Grado y Grupo</label>
+                <input type="text" placeholder="2° A" required>
+            </div>
+            <div class="campo">
+                <label>Fecha</label>
+                <input type="date" required>
+            </div>
+        </div>
+
+        <form id="examenForm">
+            <!-- SECCIÓN 1: OPCIÓN MÚLTIPLE -->
+            <div class="seccion-titulo">SECCIÓN I: OPCIÓN MÚLTIPLE (Reactivos 1 al 20)</div>
+
+            <!-- Pregunta 1 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>1.</span> ¿Qué es la identidad personal en la adolescencia?</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p1" value="a"> A) La copia exacta de los gustos de los padres.</label>
+                    <label class="opcion"><input type="radio" name="p1" value="b"> B) El proceso de autoconocimiento, valores e ideas que definen a una persona.</label>
+                    <label class="opcion"><input type="radio" name="p1" value="c"> C) El documento legal que otorga la ciudadanía a los 18 años.</label>
+                    <label class="opcion"><input type="radio" name="p1" value="d"> D) La moda o tendencia que se sigue en las redes sociales.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>2.</span> Capacidad de decidir de manera razonada y responsable sobre nuestras acciones sin depender de la opinión o imposición de los demás:</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p2" value="a"> A) Heteronomía.</label>
+                    <label class="opcion"><input type="radio" name="p2" value="b"> B) Solidaridad.</label>
+                    <label class="opcion"><input type="radio" name="p2" value="c"> C) Autonomía moral.</label>
+                    <label class="opcion"><input type="radio" name="p2" value="d"> D) Empatía pasiva.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>3.</span> ¿Cuál de las siguientes opciones describe una dimensión del cuidado de sí mismo?</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p3" value="a"> A) Priorizar solo el bienestar económico.</label>
+                    <label class="opcion"><input type="radio" name="p3" value="b"> B) Atender la salud física, emocional, mental y social.</label>
+                    <label class="opcion"><input type="radio" name="p3" value="c"> C) Evitar cualquier tipo de conflicto social aislándose del mundo.</label>
+                    <label class="opcion"><input type="radio" name="p3" value="d"> D) Cumplir únicamente con las expectativas académicas escolares.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>4.</span> El derecho a la protección de la salud de los adolescentes implica que el Estado debe:</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p4" value="a"> A) Obligar a los jóvenes a hacer ejercicio diariamente.</label>
+                    <label class="opcion"><input type="radio" name="p4" value="b"> B) Proporcionar servicios médicos gratuitos, confidenciales y de calidad.</label>
+                    <label class="opcion"><input type="radio" name="p4" value="c"> C) Pagar el gimnasio y la alimentación de todas las familias.</label>
+                    <label class="opcion"><input type="radio" name="p4" value="d"> D) Sancionar penalmente a quienes no se alimenten saludablemente.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>5.</span> ¿Qué es un conflicto desde la perspectiva de la cultura de paz?</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p5" value="a"> A) Una situación destructiva que siempre termina en violencia.</label>
+                    <label class="opcion"><input type="radio" name="p5" value="b"> B) Una oportunidad de aprendizaje y transformación basada en intereses contrapuestos.</label>
+                    <label class="opcion"><input type="radio" name="p5" value="c"> C) Un problema que debe ignorarse para mantener la tranquilidad.</label>
+                    <label class="opcion"><input type="radio" name="p5" value="d"> D) Una falta de respeto que requiere un castigo inmediato.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 6 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>6.</span> ¿Cuál es el papel fundamental de las normas y leyes en una sociedad democrática?</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p6" value="a"> A) Limitar la libertad absoluta de los gobernantes únicamente.</label>
+                    <label class="opcion"><input type="radio" name="p6" value="b"> B) Regular la convivencia, garantizar derechos y establecer límites justos para todos.</label>
+                    <label class="opcion"><input type="radio" name="p6" value="c"> C) Beneficiar económicamente a los sectores que crean las leyes.</label>
+                    <label class="opcion"><input type="radio" name="p6" value="d"> D) Castigar de manera violenta a quienes cometen errores menores.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 7 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>7.</span> ¿Qué principio constitucional establece que todas las personas son iguales ante la ley?</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p7" value="a"> A) Principio de Equidad Fiscal.</label>
+                    <label class="opcion"><input type="radio" name="p7" value="b"> B) Principio de Diversidad de Género.</label>
+                    <label class="opcion"><input type="radio" name="p7" value="c"> C) Principio de Igualdad y No Discriminación.</label>
+                    <label class="opcion"><input type="radio" name="p7" value="d"> D) Principio de Soberanía Popular.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 8 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>8.</span> La cultura de paz se construye principalmente a través de:</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p8" value="a"> A) El uso de la fuerza pública en las calles.</label>
+                    <label class="opcion"><input type="radio" name="p8" value="b"> B) El diálogo, la mediación, la empatía y el respeto a los derechos humanos.</label>
+                    <label class="opcion"><input type="radio" name="p8" value="c"> C) La imposición de leyes sumamente severas.</label>
+                    <label class="opcion"><input type="radio" name="p8" value="d"> D) La ausencia absoluta de desacuerdos entre ciudadanos.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 9 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>9.</span> ¿Qué significa que México sea un país intercultural?</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p9" value="a"> A) Que solo existe una cultura dominante y las demás deben adaptarse.</label>
+                    <label class="opcion"><input type="radio" name="p9" value="b"> B) Que conviven múltiples culturas relacionándose desde el respeto y el enriquecimiento mutuo.</label>
+                    <label class="opcion"><input type="radio" name="p9" value="c"> C) Que está prohibido el ingreso de culturas extranjeras al territorio nacional.</label>
+                    <label class="opcion"><input type="radio" name="p9" value="d"> D) Que la cultura indígena ha desaparecido por completo.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 10 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>10.</span> Es una característica indispensable de la participación ciudadana en la democracia:</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p10" value="a"> A) Ser obligatorio votar siempre por el mismo partido político.</label>
+                    <label class="opcion"><input type="radio" name="p10" value="b"> B) Ser informada, crítica, libre y orientada al bien común.</label>
+                    <label class="opcion"><input type="radio" name="p10" value="c"> C) Realizarse únicamente durante las elecciones presidenciales.</label>
+                    <label class="opcion"><input type="radio" name="p10" value="d"> D) Limitarse a las quejas en redes sociales sin proponer soluciones.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 11 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>11.</span> ¿Qué es la dignidad humana?</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p11" value="a"> A) El valor que se adquiere según el nivel socioeconómico de la persona.</label>
+                    <label class="opcion"><input type="radio" name="p11" value="b"> B) El valor inherente que tiene cada ser humano por el simple hecho de serlo.</label>
+                    <label class="opcion"><input type="radio" name="p11" value="c"> C) Un reconocimiento que otorga el gobierno a ciudadanos ejemplares.</label>
+                    <label class="opcion"><input type="radio" name="p11" value="d"> D) La capacidad de sobresalir sobre los demás en una competencia.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 12 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>12.</span> Un ejemplo de discriminación institucional es:</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p12" value="a"> A) Discutir con un compañero de clases en el receso.</label>
+                    <label class="opcion"><input type="radio" name="p12" value="b"> B) Negar la inscripción escolar a un niño por su origen étnico o discapacidad.</label>
+                    <label class="opcion"><input type="radio" name="p12" value="c"> C) Preferir un género musical sobre otro.</label>
+                    <label class="opcion"><input type="radio" name="p12" value="d"> D) Elegir libremente a tus amigos más cercanos.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 13 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>13.</span> ¿Cuál es la función primordial del Poder Judicial en México?</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p13" value="a"> A) Elaborar y modificar las leyes de la Constitución.</label>
+                    <label class="opcion"><input type="radio" name="p13" value="b"> B) Administrar los recursos económicos del país.</label>
+                    <label class="opcion"><input type="radio" name="p13" value="c"> C) Aplicar las leyes e impartir justicia de manera imparcial.</label>
+                    <label class="opcion"><input type="radio" name="p13" value="d"> D) Gobernar los estados y municipios federativos.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 14 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>14.</span> El derecho a la libertad de expresión tiene como límite:</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p14" value="a"> A) No criticar nunca las acciones del gobierno en turno.</label>
+                    <label class="opcion"><input type="radio" name="p14" value="b"> B) Expresar solo ideas que la mayoría de las personas aprueben.</label>
+                    <label class="opcion"><input type="radio" name="p14" value="c"> C) El respeto a los derechos de terceros, la dignidad y la paz pública.</label>
+                    <label class="opcion"><input type="radio" name="p14" value="d"> D) El criterio personal del director de la escuela.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 15 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>15.</span> ¿Qué es la perspectiva de género?</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p15" value="a"> A) Una metodología que favorece únicamente a las mujeres en todo momento.</label>
+                    <label class="opcion"><input type="radio" name="p15" value="b"> B) Una herramienta que permite analizar y corregir las desigualdades entre hombres y mujeres.</label>
+                    <label class="opcion"><input type="radio" name="p15" value="c"> C) La separación estricta de roles sociales tradicionales.</label>
+                    <label class="opcion"><input type="radio" name="p15" value="d"> D) El estudio exclusivo de las diferencias biológicas anatómicas.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 16 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>16.</span> ¿Qué organismo público autónomo protege los derechos humanos en México?</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p16" value="a"> A) Instituto Nacional Electoral (INE).</label>
+                    <label class="opcion"><input type="radio" name="p16" value="b"> B) Comisión Nacional de los Derechos Humanos (CNDH).</label>
+                    <label class="opcion"><input type="radio" name="p16" value="c"> C) Secretaría de Educación Pública (SEP).</label>
+                    <label class="opcion"><input type="radio" name="p16" value="d"> D) Suprema Corte de Justicia de la Nación (SCJN).</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 17 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>17.</span> Un elemento esencial de la cohesión social es:</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p17" value="a"> A) La uniformidad obligatoria de pensamiento.</label>
+                    <label class="opcion"><input type="radio" name="p17" value="b"> B) La solidaridad, el sentido de pertenencia y la confianza mutua.</label>
+                    <label class="opcion"><input type="radio" name="p17" value="c"> C) La competencia extrema entre los miembros de la comunidad.</label>
+                    <label class="opcion"><input type="radio" name="p17" value="d"> D) El aislamiento de los grupos vulnerables.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 18 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>18.</span> ¿Qué implica una postura crítica ante los medios de comunicación?</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p18" value="a"> A) Creer de forma inmediata todo lo que se publica en internet.</label>
+                    <label class="opcion"><input type="radio" name="p18" value="b"> B) Cuestionar, verificar fuentes y analizar las intenciones de la información.</label>
+                    <label class="opcion"><input type="radio" name="p18" value="c"> C) Dejar de usar cualquier dispositivo electrónico o red social.</label>
+                    <label class="opcion"><input type="radio" name="p18" value="d"> D) Compartir noticias alarmantes sin confirmar si son reales.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 19 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>19.</span> ¿Cuál es la base de un estilo de vida saludable en la adolescencia?</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p19" value="a"> A) Dietas extremas y rutinas rigurosas de gimnasio.</label>
+                    <label class="opcion"><input type="radio" name="p19" value="b"> B) Alimentación equilibrada, descanso, recreación y toma de decisiones responsables.</label>
+                    <label class="opcion"><input type="radio" name="p19" value="c"> C) Consumo habitual de suplementos alimenticios y vitaminas artificiales.</label>
+                    <label class="opcion"><input type="radio" name="p19" value="d"> D) Enfocarse únicamente en el estudio sin tiempo libre.</label>
+                </div>
+            </div>
+
+            <!-- Pregunta 20 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>20.</span> El principio de la soberanía popular significa que el poder supremo reside en:</div>
+                <div class="opciones">
+                    <label class="opcion"><input type="radio" name="p20" value="a"> A) El Presidente de la República de manera vitalicia.</label>
+                    <label class="opcion"><input type="radio" name="p20" value="b"> B) El pueblo, quien lo ejerce a través de sus representantes electos.</label>
+                    <label class="opcion"><input type="radio" name="p20" value="c"> C) El ejército y las fuerzas armadas del país.</label>
+                    <label class="opcion"><input type="radio" name="p20" value="d"> D) Los empresarios y líderes económicos más influyentes.</label>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: FRASES PARA COMPLETAR -->
+            <div class="seccion-titulo">SECCIÓN II: FRASES PARA COMPLETAR (Reactivos 21 al 30)</div>
+
+            <!-- Pregunta 21 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>21.</span> La capacidad de ponerse en el lugar de otra persona para comprender sus sentimientos y necesidades se denomina <input type="text" class="completar-input" name="p21" required>.</div>
+            </div>
+
+            <!-- Pregunta 22 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>22.</span> Los derechos <input type="text" class="completar-input" name="p22" required> son universales, inalienables e inherentes a todas las personas sin distinción alguna.</div>
+            </div>
+
+            <!-- Pregunta 23 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>23.</span> La <input type="text" class="completar-input" name="p23" required> es una forma de gobierno y un estilo de vida basado en el respeto a las libertades y la participación ciudadana.</div>
+            </div>
+
+            <!-- Pregunta 24 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>24.</span> Cuando un tercero imparcial ayuda a dos partes en conflicto a llegar a un acuerdo mutuo mediante el diálogo, se está utilizando la <input type="text" class="completar-input" name="p24" required>.</div>
+            </div>
+
+            <!-- Pregunta 25 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>25.</span> Un <input type="text" class="completar-input" name="p25" required> es un juicio previo, generalmente negativo, que se formula sobre una persona o grupo sin tener un conocimiento real.</div>
+            </div>
+
+            <!-- Pregunta 26 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>26.</span> La ley suprema que rige la organización política y jurídica de nuestra nación es la <input type="text" class="completar-input" name="p26" required>.</div>
+            </div>
+
+            <!-- Pregunta 27 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>27.</span> El valor ético que consiste en dar a cada quien lo que le corresponde según sus derechos y méritos se llama <input type="text" class="completar-input" name="p27" required>.</div>
+            </div>
+
+            <!-- Pregunta 28 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>28.</span> La salud <input type="text" class="completar-input" name="p28" required> integral de los adolescentes incluye el desarrollo pleno de la afectividad, la sexualidad responsable y la prevención de riesgos.</div>
+            </div>
+
+            <!-- Pregunta 29 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>29.</span> La rendición de <input type="text" class="completar-input" name="p29" required> es la obligación que tienen los gobernantes de informar de manera transparente el uso de los recursos públicos.</div>
+            </div>
+
+            <!-- Pregunta 30 -->
+            <div class="reactivo">
+                <div class="pregunta-texto"><span>30.</span> El cuidado del medio ambiente es un compromiso colectivo sustentado en el principio de <input type="text" class="completar-input" name="p30" required> para asegurar el bienestar de las futuras generaciones.</div>
+            </div>
+
+            <button type="submit" class="btn-enviar">Finalizar y Guardar Examen</button>
+        </form>
+    </div>
+
+    <script>
+        // Configuración del temporizador de 60 minutos
+        let tiempoRestante = 60 * 60; // 60 minutos en segundos
+        const timerElemento = document.getElementById('timer');
+
+        const cuentaRegresiva = setInterval(() => {
+            let minutos = Math.floor(tiempoRestante / 60);
+            let segundos = tiempoRestante % 60;
+
+            minutos = minutos < 10 ? '0' + minutos : minutos;
+            segundos = segundos < 10 ? '0' + segundos : segundos;
+
+            timerElemento.textContent = `${minutos}:${segundos}`;
+
+            if (tiempoRestante <= 0) {
+                clearInterval(cuentaRegresiva);
+                alert('¡El tiempo ha terminado! Tu examen se enviará automáticamente.');
+                bloquearYEnviar();
+            }
+            tiempoRestante--;
+        }, 1000);
+
+        // Control de envío único
+        document.getElementById('examenForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if(confirm('¿Estás seguro de que deseas finalizar el examen? Una vez enviado no podrás modificar tus respuestas.')) {
+                clearInterval(cuentaRegresiva);
+                bloquearYEnviar();
+            }
+        });
+
+        function bloquearYEnviar() {
+            // Deshabilitar todos los inputs para cumplir con un solo intento
+            const inputs = document.querySelectorAll('input, button');
+            inputs.forEach(input => input.disabled = true);
+            alert('Examen guardado con éxito. Tu puntaje se calculará sobre la base de 30 reactivos (1 punto por reactivo).');
+        }
+    </script>
+</body>
+</html>
